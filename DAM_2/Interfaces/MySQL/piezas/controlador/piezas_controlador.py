@@ -1,25 +1,30 @@
-from modelo.piezasdb import(
+from modelo.piezasdb import (
     obtener_piezas,
     obtener_tipos
 )
 from PyQt6.QtWidgets import QMessageBox
 
 class Controller:
+
     def __init__(self, ventana):
 
-        self.v = ventana
+        self.v = ventana #dentro de def __init__ utilizo ventana. 
 
-        #Conectar botones
+        #Y creo self.v para poder acceder a esta misma ventana desde el resto de funciones
+        self.indice = 0
+
+        # Conectar botones
         ventana.botonPrimero.clicked.connect(self.primero)
-        ventana.botonAnterior.clicked.connect(self.anterior)
+        ventana.botonAnterior.clicked.connect(self.ant)
         ventana.botonSiguente.clicked.connect(self.sig)
-        ventana.botonUltimo.clicked.connect(self.ultimo)
+        ventana.botonUltimo.clicked.connect(self.ult)
+
 
         self.cargar_combobox()
         self.cargar_datos_db()
-        
 
     def cargar_combobox(self):
+
         tipos = obtener_tipos()
 
         for tipo in tipos:
@@ -27,37 +32,43 @@ class Controller:
 
     def cargar_datos_db(self):
         self.resultado = obtener_piezas()
-            
+
         if self.resultado:
             self.indice = 0
             self.mostrar_registros()
 
-
     def primero(self):
-        self.indice = 0
+        self.indice=0
         self.mostrar_registros()
-        
-    def anterior(self):
-        if self.indice > 0:
-            self.indice -= 1
+
+    def ant(self):
+        self.indice-=1
+        if self.indice>0:
             self.mostrar_registros()
-        
+        else:
+            msg=QMessageBox()
+            msg.setWindowTitle("Aviso")
+            msg.setText("Ya no hay más registros")
+            msg.exec()
+
     def sig(self):
-        if self.indice < len(self.resultado) - 1:
-            self.indice += 1
+        self.indice+=1
+        if self.indice<len(self.resultado):
             self.mostrar_registros()
-        
-    def ultimo(self):
-        self.indice = len(self.resultado) - 1
+        else:
+            msg=QMessageBox()
+            msg.setWindowTitle("Aviso")
+            msg.setText("Ya no hay más registros")
+            msg.exec()
+
+    def ult(self):
+        self.indice=(len(self.resultado)-1)
         self.mostrar_registros()
-        
-        
+
+
     def mostrar_registros(self):
-        self.registro = self.resultado[self.indice]
-        self.v.idText.setText(str(self.registro[0])) 
-        self.v.nombreText.setText(self.registro[1]) 
-        self.v.precioText.setText(str(self.registro[2])) 
-        self.v.unidadesText.setText(str(self.registro[3])) 
-        
-        index = self.v.comboBox.findData(self.registro[4])
-        self.v.comboBox.setCurrentIndex(index)
+        self.v.idText.setText(str(self.resultado[self.indice][0]))
+        self.v.nombreText.setText(self.resultado[self.indice][1])
+        self.v.precioText.setText(str(self.resultado[self.indice][2]))
+        self.v.unidadesText.setText(str(self.resultado[self.indice][3]))
+        self.v.comboBox.setCurrentIndex(self.resultado[self.indice][4]-1)
