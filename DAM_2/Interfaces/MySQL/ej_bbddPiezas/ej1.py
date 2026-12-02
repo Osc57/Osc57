@@ -77,11 +77,6 @@ class MainWindow(ConexionBD):
         widget.setLayout(globalHolder)
         self.setCentralWidget(widget)
 
-
-        widget = QWidget()
-        widget.setLayout(globalHolder)
-        self.setCentralWidget(widget)
-
         self.cargarDatosTipo()
 
         self.cargarDatos()

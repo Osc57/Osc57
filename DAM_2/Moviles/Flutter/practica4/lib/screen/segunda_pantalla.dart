@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:practica4/screen/form_screen.dart'; // Ajusta la ruta si tu archivo se llama distinto
+import 'package:practica4/screen/form_screen.dart';
 
 class SegundaPantalla extends StatelessWidget {
-  const SegundaPantalla({super.key});
+  final String username;
+  final String password;
+
+  const SegundaPantalla({
+    super.key,
+    required this.username,
+    required this.password,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +34,9 @@ class SegundaPantalla extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
+              const SizedBox(height: 16),
+              Text('User: $username'),
+              Text('Password: $password'),
               const SizedBox(height: 30),
               SizedBox(
                 width: double.infinity,
