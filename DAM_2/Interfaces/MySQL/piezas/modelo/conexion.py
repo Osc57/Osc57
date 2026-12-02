@@ -1,7 +1,5 @@
 import mysql.connector
 
-import mysql.connector
-
 def conectar():
     try:
         conexion = mysql.connector.connect(
