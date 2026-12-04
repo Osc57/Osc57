@@ -81,8 +81,8 @@ class MainWindow(QMainWindow):
         radioButtonHolder = QHBoxLayout()
         labelEstado = QLabel("Estado: ")
 
-        self.radioNuevo = QRadioButton()
-        self.radioReacondicionado = QRadioButton()
+        self.radioNuevo = QRadioButton("Nuevo")
+        self.radioReacondicionado = QRadioButton("Reacondicionado")
 
         radioButtonHolder.addWidget(labelEstado)
         radioButtonHolder.addWidget(self.radioNuevo)

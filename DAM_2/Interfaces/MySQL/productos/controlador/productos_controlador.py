@@ -74,6 +74,7 @@ class Controller:
 
 
     def mostrar_registros(self):
+
         #Obtener Text
         self.v.idText.setText(str(self.resultado[self.indice][0]))
         self.v.productoText.setText(self.resultado[self.indice][1])
@@ -81,14 +82,15 @@ class Controller:
         self.v.ventasText.setText(str(self.resultado[self.indice][3]))
 
         #Obtener en BBDD el IVA y el importe
-        importe = self.resultado[self.indice][2] * self.resultado[self.indice][3]
-        self.v.importeText.setText(str(importe))
-        self.v.importeIvaText.setText(str(round(importe * 1.21, 2)))
+        self.v.importeText.setText(str(self.resultado[self.indice][4]))
+        self.v.importeIvaText.setText(str(self.resultado[self.indice][5]))
 
-        #CheckBoxes y RadioButtons
-        self.v.comboBoxCategoria.setCurrentIndex(self.resultado[self.indice][4]-1)
-        self.v.comboBoxMarca.setCurrentIndex(self.resultado[self.indice][5]-1)
-        self.v.checkBoxWifi.setChecked(bool(self.resultado[self.indice][6]))
-        self.v.checkBoxBlue.setChecked(bool(self.resultado[self.indice][7]))
-        self.v.radioNuevo.setChecked(bool(self.resultado[self.indice][10]))
-        self.v.radioReacondicionado.setChecked(not bool(self.resultado[self.indice][10]))
+        #ComboBoxes, CheckBoxes y RadioButtons
+        self.v.comboBoxCategoria.setCurrentIndex(self.resultado[self.indice][6]-1)
+        self.v.comboBoxMarca.setCurrentIndex(self.resultado[self.indice][7]-1)
+        self.v.checkBoxWifi.setChecked(bool(self.resultado[self.indice][8]))
+        self.v.checkBoxBlue.setChecked(bool(self.resultado[self.indice][9]))
+        
+        # [10] es nfc y [11] es 5g
+        self.v.radioNuevo.setChecked(bool(self.resultado[self.indice][12]))
+        self.v.radioReacondicionado.setChecked(not bool(self.resultado[self.indice][12]))
