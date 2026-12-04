@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QComboBox, QLabel, QLineEdit, QMainWindow, QHBoxLayout, QPushButton, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QCheckBox, QComboBox, QLabel, QLineEdit, QMainWindow, QHBoxLayout, QPushButton, QRadioButton, QVBoxLayout, QWidget
 
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -53,14 +53,42 @@ class MainWindow(QMainWindow):
 
         #Fila ComboBox Categoria
         comboBoxCategoriaHolder = QHBoxLayout()
-        label = QLabel("Categoria: ")
+        labelCat = QLabel("Categoria: ")
         self.comboBoxCategoria = QComboBox()
 
-        comboBoxCategoriaHolder.addWidget(label)
+        comboBoxCategoriaHolder.addWidget(labelCat)
         comboBoxCategoriaHolder.addWidget(self.comboBoxCategoria)
+        
+        #Fila ComboBox Marca
+        comboBoxMarcaHolder = QHBoxLayout()
+        labelMarc = QLabel("Marca: ")
+        self.comboBoxMarca = QComboBox()
+        
+        comboBoxMarcaHolder.addWidget(labelMarc)
+        comboBoxMarcaHolder.addWidget(self.comboBoxMarca)
 
+        #Fila Opciones
+        checkBoxHolder = QHBoxLayout()
+        labelOp = QLabel("Opciones: ")
+        self.checkBoxWifi = QCheckBox("Wifi")
+        self.checkBoxBlue = QCheckBox("Bluethoot")
 
+        checkBoxHolder.addWidget(labelOp)
+        checkBoxHolder.addWidget(self.checkBoxWifi)
+        checkBoxHolder.addWidget(self.checkBoxBlue)
+        
+        #Fila Estado
+        radioButtonHolder = QHBoxLayout()
+        labelEstado = QLabel("Estado: ")
 
+        self.radioNuevo = QRadioButton()
+        self.radioReacondicionado = QRadioButton()
+
+        radioButtonHolder.addWidget(labelEstado)
+        radioButtonHolder.addWidget(self.radioNuevo)
+        radioButtonHolder.addWidget(self.radioReacondicionado)
+
+        
         #Fila botones
         botonesHolder = QHBoxLayout()
         self.botonPrimero = QPushButton("<<")
@@ -81,6 +109,9 @@ class MainWindow(QMainWindow):
         globalHolder.addLayout(importeHolder)
         globalHolder.addLayout(importeIvaHolder)
         globalHolder.addLayout(comboBoxCategoriaHolder)
+        globalHolder.addLayout(comboBoxMarcaHolder)
+        globalHolder.addLayout(checkBoxHolder)
+        globalHolder.addLayout(radioButtonHolder)
         globalHolder.addLayout(botonesHolder)
 
         widget = QWidget()

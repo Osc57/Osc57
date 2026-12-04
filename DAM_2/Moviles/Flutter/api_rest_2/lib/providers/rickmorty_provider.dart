@@ -3,17 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 class RickMortyProvider extends ChangeNotifier {
+
   final url = 'rickandmortyapi.com';
   List<Personaje> personajes = [];
 
-  RickMortyProvider() {
-    obtenerPersonajes();
-  }
+  Future<void> obtenerPersonajes(int pagina) async {
 
-  Future<void> obtenerPersonajes() async {
-    final result = await http.get(Uri.https(url, "/api/character"));
+    if (pagina > 41) return;
+    final result = await http.get(Uri.https(url, "/api/character", {
+      'page': pagina.toString(),
+    }));
     final response = personajeResponseFromJson(result.body);
-    personajes = response.results; 
+    // Añado los 20 personajes a la lista
+    personajes.addAll(response.results!);
     notifyListeners();
   }
+
+
 }

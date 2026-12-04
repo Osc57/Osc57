@@ -9,30 +9,26 @@ void main() => runApp(MultiProvider(
   providers: [
     ChangeNotifierProvider(create: (context) => RickMortyProvider(),)
   ],
-  child: const MyApp(),
-  
-  ));
+  child: const MyApp()));
 
-final GoRouter _router = GoRouter(
-  routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) {
-        return const HomeScreen();
-      },
-      routes: [
-        GoRoute(
-          path: 'detalle',
-          builder: (context, state) {
-            final personaje = state.extra as Personaje;
-            return const DetailScreen(personaje: personaje,);
-          },
-        ),
-      ],
+final GoRouter _router = GoRouter(routes: [
+  GoRoute(
+    path: '/',
+    builder: (context, state) {
+      return HomeScreen();
+    },
+    routes: [
+      GoRoute(
+        path: '/detalle',
+        builder: (context, state) {
+          final personaje = state.extra as Personaje;
+          return DetailScreen( personaje: personaje,);
+        },
+      )
+    ]
     ),
-  ],
-);
-
+  
+]);
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

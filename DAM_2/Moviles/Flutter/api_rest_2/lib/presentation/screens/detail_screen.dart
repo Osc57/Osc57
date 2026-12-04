@@ -2,15 +2,15 @@ import 'package:api_rest_2/model/personaje.dart';
 import 'package:flutter/material.dart';
 
 class DetailScreen extends StatelessWidget {
-   
-  final Personaje personaje;
 
+  final Personaje personaje;
+   
   const DetailScreen({super.key, required this.personaje});
   
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(personaje.name),),
+      appBar: AppBar(title: Text( personaje.name ?? 'Sin Nombre' ),),
       body: Center(
          child: Text('Detalle de ${personaje.name}'),
       ),
