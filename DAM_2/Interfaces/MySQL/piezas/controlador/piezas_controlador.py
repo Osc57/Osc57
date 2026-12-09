@@ -3,6 +3,7 @@ from modelo.piezasdb import (
     obtener_tipos
 )
 from PyQt6.QtWidgets import QMessageBox
+from PyQt6.QtCore import QLocale
 
 class Controller:
 
@@ -69,6 +70,6 @@ class Controller:
     def mostrar_registros(self):
         self.v.idText.setText(str(self.resultado[self.indice][0]))
         self.v.nombreText.setText(self.resultado[self.indice][1])
-        self.v.precioText.setText(str(self.resultado[self.indice][2]))
+        self.v.precioText.setText(QLocale().toString(self.resultado[self.indice][2])) #QLocale obligatorio para cambio de . a , 
         self.v.unidadesText.setText(str(self.resultado[self.indice][3]))
         self.v.comboBox.setCurrentIndex(self.resultado[self.indice][4]-1)

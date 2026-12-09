@@ -8,3 +8,12 @@ ventana = MainWindow()
 controlador = Controller(ventana)
 ventana.show()
 app.exec()
+
+#Con QTDesigner
+# app = QApplication([])
+# ventana = MainWindow()
+# ui = Ui_MainWindow()
+# ui.setupUI(ventana)
+# controlador = Controller(ui)
+# ventana.show()
+# app.exec()
