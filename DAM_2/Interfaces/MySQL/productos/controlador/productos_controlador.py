@@ -4,6 +4,8 @@ from modelo.productodb import (
     obtener_categorias
 )
 from PyQt6.QtWidgets import QMessageBox
+from PyQt6.QtCore import QLocale
+from PyQt6.QtGui import QDoubleValidator, QIntValidator
 
 class Controller:
 
@@ -78,12 +80,12 @@ class Controller:
         #Obtener Text
         self.v.idText.setText(str(self.resultado[self.indice][0]))
         self.v.productoText.setText(self.resultado[self.indice][1])
-        self.v.precioText.setText(str(self.resultado[self.indice][2]))
+        self.v.precioText.setText(QLocale().toString(self.resultado[self.indice][2]))
         self.v.ventasText.setText(str(self.resultado[self.indice][3]))
 
         #Obtener en BBDD el IVA y el importe
-        self.v.importeText.setText(str(self.resultado[self.indice][4]))
-        self.v.importeIvaText.setText(str(self.resultado[self.indice][5]))
+        self.v.importeText.setText(QLocale().toString(self.resultado[self.indice][4]))
+        self.v.importeIvaText.setText(QLocale().toString(self.resultado[self.indice][5]))
 
         #ComboBoxes, CheckBoxes y RadioButtons
         self.v.comboBoxCategoria.setCurrentIndex(self.resultado[self.indice][6]-1)
