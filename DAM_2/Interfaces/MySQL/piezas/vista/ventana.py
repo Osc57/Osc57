@@ -46,23 +46,33 @@ class MainWindow(QMainWindow):
         comboBoxHolder.addWidget(self.comboBox)
 
         #Fila botones para saltar registros
-        botonesHolder = QHBoxLayout()
+        botonesSkipHolder = QHBoxLayout()
         self.botonPrimero = QPushButton("<<")
         self.botonAnterior = QPushButton("<")
         self.botonSiguente = QPushButton(">")
         self.botonUltimo = QPushButton(">>")
 
-        botonesHolder.addWidget(self.botonPrimero)
-        botonesHolder.addWidget(self.botonAnterior)
-        botonesHolder.addWidget(self.botonSiguente)
-        botonesHolder.addWidget(self.botonUltimo)
+        botonesSkipHolder.addWidget(self.botonPrimero)
+        botonesSkipHolder.addWidget(self.botonAnterior)
+        botonesSkipHolder.addWidget(self.botonSiguente)
+        botonesSkipHolder.addWidget(self.botonUltimo)
+        
+        #Fila botones
+        botonesHolder = QHBoxLayout()
+        self.btnAgregarRegistro = QPushButton("Agregar nuevo registro")
+        self.btnGuardar = QPushButton("Guardar")
 
+        botonesHolder.addWidget(self.btnAgregarRegistro)
+        botonesHolder.addWidget(self.btnGuardar)
+
+      
         # Añadir filas al layout principal
         globalHolder.addLayout(idHolder)
         globalHolder.addLayout(nombreHolder)
         globalHolder.addLayout(precioHolder)
         globalHolder.addLayout(unidadesHolder)
         globalHolder.addLayout(comboBoxHolder)
+        globalHolder.addLayout(botonesSkipHolder)
         globalHolder.addLayout(botonesHolder)
 
         widget = QWidget()

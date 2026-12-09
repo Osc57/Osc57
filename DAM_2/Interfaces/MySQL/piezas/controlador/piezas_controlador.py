@@ -1,9 +1,11 @@
 from modelo.piezasdb import (
     obtener_piezas,
-    obtener_tipos
+    obtener_tipos,
+    insertar_registros
 )
 from PyQt6.QtWidgets import QMessageBox
 from PyQt6.QtCore import QLocale
+from PyQt6.QtGui import QDoubleValidator, QIntValidator
 
 class Controller:
 
@@ -14,11 +16,25 @@ class Controller:
         #Y creo self.v para poder acceder a esta misma ventana desde el resto de funciones
         self.indice = 0
 
+        #Dar valor min y max para saber si el user metio dato bueno
+        self.v.precioText.setValidator(QDoubleValidator(0.01, 99.99, 2))
+        
+        #Lo mismo para enteros
+        self.v.unidadesText.setValidator(QIntValidator(1, 9999))
+
         # Conectar botones
         ventana.botonPrimero.clicked.connect(self.primero)
         ventana.botonAnterior.clicked.connect(self.ant)
         ventana.botonSiguente.clicked.connect(self.sig)
         ventana.botonUltimo.clicked.connect(self.ult)
+
+        #Deshabilitar btnGuardar para evitar que el user meta datos ya metidos
+        ventana.btnGuardar.setDisabled(True)
+
+        #Borrar registros
+        ventana.btnAgregarRegistro.clicked.connect(self.borrar_registros)
+
+        ventana.btnGuardar.clicked.connect(self.guardar_registros)
 
 
         self.cargar_combobox()
@@ -66,6 +82,56 @@ class Controller:
         self.indice=(len(self.resultado)-1)
         self.mostrar_registros()
 
+
+    def borrar_registros(self):
+        #Limpiar campos
+        self.v.idText.clear()
+        self.v.idText.setDisabled(True)
+        self.v.nombreText.clear()
+        self.v.precioText.clear()
+        self.v.unidadesText.clear()
+
+        # Deshabilitar botones de skip para que el user no pueda meter datos 
+        # self.v.botonPrimero.setDisabled(True)
+        # self.v.botonAnterior.setDisabled(True)
+        # self.v.botonSiguente.setDisabled(True)
+        # self.v.botonUltimo.setDisabled(True)
+
+        #Habilitar el btn de Guardar 
+        self.v.btnGuardar.setDisabled(False)
+
+    def guardar_registros(self):
+        nombre = self.v.nombreText.text()
+
+        if(self.v.precioText.hasAcceptableInput()):
+            #Meter double en formato guiri
+            precio_mysql = float(self.v.precioText.text().replace(".", "").replace(",", "."))
+
+        else:
+            msg=QMessageBox()
+            msg.setWindowTitle("Aviso")
+            msg.setText("Número fuera de los limites")
+            msg.exec()
+
+            return
+
+        if self.v.unidadesText.hasAcceptableInput():
+            unidades = int(self.v.unidadesText.text())
+        else:
+            msg=QMessageBox()
+            msg.setWindowTitle("Aviso")
+            msg.setText("Número fuera de los limites")
+            msg.exec()
+        
+            return
+
+        tipo = (self.v.comboBox.currentIndex() + 1)
+
+        insertar_registros(nombre, precio_mysql, unidades, tipo)
+
+        self.cargar_datos_db()
+
+        self.v.btnGuardar.setDisabled(True)
 
     def mostrar_registros(self):
         self.v.idText.setText(str(self.resultado[self.indice][0]))
