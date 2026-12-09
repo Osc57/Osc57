@@ -89,7 +89,7 @@ class MainWindow(QMainWindow):
         radioButtonHolder.addWidget(self.radioReacondicionado)
 
         
-        #Fila botones
+        #Fila botones para saltar registros
         botonesHolder = QHBoxLayout()
         self.botonPrimero = QPushButton("<<")
         self.botonAnterior = QPushButton("<")

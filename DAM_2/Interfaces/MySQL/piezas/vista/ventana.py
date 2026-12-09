@@ -45,7 +45,7 @@ class MainWindow(QMainWindow):
         comboBoxHolder.addWidget(label)
         comboBoxHolder.addWidget(self.comboBox)
 
-        #Fila botones
+        #Fila botones para saltar registros
         botonesHolder = QHBoxLayout()
         self.botonPrimero = QPushButton("<<")
         self.botonAnterior = QPushButton("<")
