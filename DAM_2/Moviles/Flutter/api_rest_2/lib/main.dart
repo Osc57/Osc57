@@ -1,4 +1,5 @@
 import 'package:api_rest_2/model/personaje.dart';
+import 'package:api_rest_2/presentation/screens/main_screen.dart';
 import 'package:api_rest_2/presentation/screens/screens.dart';
 import 'package:api_rest_2/providers/rickmorty_provider.dart';
 import 'package:flutter/material.dart';
@@ -15,9 +16,11 @@ final GoRouter _router = GoRouter(routes: [
   GoRoute(
     path: '/',
     builder: (context, state) {
-      return HomeScreen();
+      return MainScreen();
     },
     routes: [
+      GoRoute(path: '/home',
+        builder: (context, state) => HomeScreen(),),
       GoRoute(
         path: '/detalle',
         builder: (context, state) {
