@@ -120,7 +120,6 @@ class MainWindow(QMainWindow):
         globalHolder.addLayout(comboBoxMarcaHolder)
         globalHolder.addLayout(checkBoxHolder)
         globalHolder.addLayout(radioButtonHolder)
-        globalHolder.addLayout(botonesSkipHolder)
         globalHolder.addLayout(botonesHolder)
 
         widget = QWidget()
