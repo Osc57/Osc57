@@ -26,3 +26,17 @@ def obtener_categorias():
     resultado = cursor.fetchall()
 
     return resultado
+
+def insertar_registros(producto, precio, ventas, categoria, marca, wifi, bluetooth, nfc, cinco_g, estado):
+    con = conectar()
+    cursor = con.cursor()
+    sql = "INSERT INTO productos (Producto, Precio, Ventas, Categoria, Marca, Wifi, Bluetooth, NFC, `5G`, Estado) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+    datos = (producto, precio, ventas, categoria, marca, wifi, bluetooth, nfc, cinco_g, estado)
+
+    cursor.execute(sql, datos)
+    con.commit()
+    
+    cursor.close()
+    con.close()
+
+
