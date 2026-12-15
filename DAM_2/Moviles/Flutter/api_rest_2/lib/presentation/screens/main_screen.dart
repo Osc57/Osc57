@@ -8,56 +8,69 @@ class MainScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Menú principal"),),
-      //Definimos el menú lateral
+      appBar: AppBar(title: Text('Menú Principal'),),
+      // Definimos el menú lateral
       drawer: Drawer(
         child: ListView(
           padding: .zero,
           children: [
-            //Cabecera del menú
+            // Cabecera del menú
             DrawerHeader(
-              child: Text("Mi Menú"),
+              child: Text("Mi menú"),
             ),
-            //Opciones del menú
+            // Opciones del menu
             ListTile(
               leading: Icon(Icons.home),
-              title: Text("Rick & Morty API"),
+              title: Text('Rick & Morty API'),
               onTap: () {
                 Navigator.pop(context);
                 context.go('/home');
               },
             ),
             ListTile(
+              leading: Icon(Icons.car_repair),
+              title: Text('Cars API'),
+              onTap: () {
+                Navigator.pop(context);
+                context.go('/cars');
+              },
+            ),
+            ListTile(
               leading: Icon(Icons.home),
-              title: Text("Home"),
+              title: Text('Home'),
               onTap: () {
                 Navigator.pop(context);
               },
-            
             ),
             ListTile(
               leading: Icon(Icons.person_2),
-              title: Text("Mi perfil"),
+              title: Text('Mi perfil'),
               onTap: () {
                 Navigator.pop(context);
               },
-              
             ),
             ListTile(
               leading: Icon(Icons.settings),
-              title: Text("Settings"),
+              title: Text('Settings'),
               onTap: () {
                 Navigator.pop(context);
               },
             ),
+            ListTile(
+              leading: Icon(Icons.abc_outlined),
+              title: Text('Otra opcion'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+
           ],
         ),
       ),
       body: Center(
          child: Text('MainScreen'),
       ),
-
+      
     );
   }
 }

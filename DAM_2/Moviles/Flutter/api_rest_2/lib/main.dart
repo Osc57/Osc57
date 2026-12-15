@@ -1,6 +1,7 @@
 import 'package:api_rest_2/model/personaje.dart';
 import 'package:api_rest_2/presentation/screens/main_screen.dart';
 import 'package:api_rest_2/presentation/screens/screens.dart';
+import 'package:api_rest_2/providers/car_provider.dart';
 import 'package:api_rest_2/providers/rickmorty_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -8,7 +9,8 @@ import 'package:provider/provider.dart';
 
 void main() => runApp(MultiProvider(
   providers: [
-    ChangeNotifierProvider(create: (context) => RickMortyProvider(),)
+    ChangeNotifierProvider(create: (context) => RickMortyProvider(),),
+    ChangeNotifierProvider(create: (context) => CarProvider(),)
   ],
   child: const MyApp()));
 
@@ -21,6 +23,8 @@ final GoRouter _router = GoRouter(routes: [
     routes: [
       GoRoute(path: '/home',
         builder: (context, state) => HomeScreen(),),
+      GoRoute(path: '/cars',
+        builder: (context, state) => CarsScreen(),),
       GoRoute(
         path: '/detalle',
         builder: (context, state) {

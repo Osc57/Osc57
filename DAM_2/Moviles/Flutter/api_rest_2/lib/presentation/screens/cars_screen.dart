@@ -20,30 +20,35 @@ class _CarsScreenState extends State<CarsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey,
-      body: SizedBox(
-        height: double.infinity,
-        width: double.infinity,
-        child: Stack(
+      appBar: AppBar(title: Text('Cars API'),),
+      body: Stack(
           children: [
-            SingleChildScrollView(
-              child: Column(
+            
+              Column(
                 children: [
-                  Text('Lista de Coches a Mostrar'),
-                  Consumer<CarProvider>(
-                    builder: (context, value, child) {
-                      // Me aseguro que la lista no esté vacía
-                      if ( value.listaCoches.isNotEmpty ){
-                        return Text('Tengo La lista llena de coches');
-                      }
-                      return Text(' La lista está vacia');
-                    },
-                    )
+                  Expanded(
+                    child: Consumer<CarProvider>(
+                      builder: (context, value, child) {
+                        // Me aseguro que la lista no esté vacía
+                        if ( value.listaCoches.isNotEmpty ){
+                          return ListView.builder(
+                            itemCount:value.listaCoches.length,
+                            itemBuilder: (context, index) {
+                              final coche = value.listaCoches[index];
+                              return ListTile(
+                                title: Text(" ${coche.make} - ${coche.model}"),
+                              );
+                            },);
+                        }
+                        return Center( child: CircularProgressIndicator.adaptive(),);
+                      },
+                      ),
+                  )
                 ],
               ),
-            )
+            
           ],
-        ),
+        
       )
     );
   }
