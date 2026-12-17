@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-class WrapperScreen extends StatelessWidget {
+class Wrapper extends StatelessWidget {
    
-  const WrapperScreen({super.key});
+  const Wrapper({super.key});
   
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-         child: Text('WrapperScreen'),
+         child: Text('Wrapper'),
       ),
     );
   }

@@ -42,7 +42,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         initialRoute: '/',
         routes: {
-          '/' :(context) => WrapperScreen(),
+          '/' :(context) => Wrapper(),
           '/login' :(context) => LoginScreen(),
           '/home' :(context) => HomeScreen(),
           '/register' :(context) => RegisterScreen(),
