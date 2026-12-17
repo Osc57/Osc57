@@ -1,26 +1,30 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'firebase_options.dart';
+import 'package:flutter/material.dart';
+import 'package:oscar_firebase/firebase_options.dart';
+import 'package:oscar_firebase/provider/auth_provider.dart';
+import 'package:oscar_firebase/screens/home_screen.dart';
+import 'package:oscar_firebase/screens/login_screen.dart';
+import 'package:oscar_firebase/screens/register_screen.dart';
+import 'package:oscar_firebase/screens/wrapper.dart';
+import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // CRASHLYTICS - Configurar la captura de errores de Flutter dentro de main()
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterError;
-
-  // Firebase - Analytics
+  // FIREBASE - ANALYTICS
   final FirebaseAnalytics analytics = FirebaseAnalytics.instance;
-  await analytics.logEvent(
-    name: "super_prueba",
-    parameters: {'timestamp': DateTime.now().toIso8601String()},
-  );
+  // Me creo un evento con Analytics
+  await analytics.logEvent( name: "super_prueba", 
+                            parameters: {'timestamp' : DateTime.now().toIso8601String()}
+                            );
 
+  // CRASHLYTICS - Forzamos un error para mostrarlo en el panel
+  //FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  //FirebaseCrashlytics.instance.crash();
   runApp(const MyApp());
 }
 
@@ -29,64 +33,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 20),
-            // Botón añadido para forzar el cierre y probar Crashlytics
-            ElevatedButton(
-              onPressed: () => FirebaseCrashlytics.instance.crash(),
-              child: const Text('Forzar Crash'),
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => AuthProvider(),)
+      ],
+      child: MaterialApp(
+        title: 'Firebase App',
+        debugShowCheckedModeBanner: false,
+        initialRoute: '/',
+        routes: {
+          '/' :(context) => WrapperScreen(),
+          '/login' :(context) => LoginScreen(),
+          '/home' :(context) => HomeScreen(),
+          '/register' :(context) => RegisterScreen(),
+        },
+        
+        
       ),
     );
   }
