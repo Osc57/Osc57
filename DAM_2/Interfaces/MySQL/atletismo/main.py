@@ -1,8 +1,7 @@
 from PyQt6.QtWidgets import QApplication
-from vista.ventanaCarreras import MainWindow
-from controlador.carreras_controlador import Controller
+from controlador.carreras_atletismo import Controller
+from vista.ventanaAtletismo import MainWindow
 from PyQt6.QtCore import QLocale
-
 
 app = QApplication([])
 QLocale.setDefault(QLocale(QLocale.Language.Spanish, QLocale.Country.Spain))

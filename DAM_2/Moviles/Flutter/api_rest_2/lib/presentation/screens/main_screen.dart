@@ -20,6 +20,15 @@ class MainScreen extends StatelessWidget {
             ),
             // Opciones del menu
             ListTile(
+              leading: Icon(Icons.donut_large),
+              title: Text('Simpsons'),
+              onTap: () {
+                Navigator.pop(context);
+                context.go('/simpsons');
+              },
+            ),
+
+            ListTile(
               leading: Icon(Icons.home),
               title: Text('Rick & Morty API'),
               onTap: () {

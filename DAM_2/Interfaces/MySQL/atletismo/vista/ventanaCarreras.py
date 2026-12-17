@@ -1,6 +1,7 @@
-from PyQt6.QtWidgets import QCheckBox, QComboBox, QLabel, QLineEdit, QMainWindow, QHBoxLayout, QPushButton, QRadioButton, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QCheckBox, QComboBox, QDateEdit, QLabel, QLineEdit, QMainWindow, QHBoxLayout, QPushButton, QRadioButton, QVBoxLayout, QWidget
+from PyQt6.QtCore import QDate
 
-class MainWindow(QMainWindow):
+class VentanaCarreras(QMainWindow):
     def __init__(self):
         super().__init__()
 
@@ -9,23 +10,76 @@ class MainWindow(QMainWindow):
         # Configuración de la interfaz
         globalHolder = QVBoxLayout()
 
-        #Botones de acción
+        #ID
+        idHolder = QHBoxLayout()
+        id = QLabel("Id: ")
+        self.idText = QLineEdit();
+
+        idHolder.addWidget(id)
+        idHolder.addWidget(self.idText)
+
+        #Carrera
+        carreraHolder = QHBoxLayout()
+        carrera = QLabel("Carrera: ")
+        self.carreraText = QLineEdit()
+
+        carreraHolder.addWidget(carrera)
+        carreraHolder.addWidget(self.carreraText)
+        
+        #Distancia
+        distanciaHolder = QHBoxLayout()
+        distancia = QLabel("Distancia: ")
+        self.distanciaText = QLineEdit()
+
+        distanciaHolder.addWidget(distancia)
+        distanciaHolder.addWidget(self.distanciaText)
+
+        #Fecha
+        #self.v.Fecha.setDisplayFormat("dd/MM/yyyy")
+        fechaHolder = QHBoxLayout()
+        fecha = QLabel("Fecha: ")
+        self.fechaDate = QDateEdit()
+
+        fechaHolder.addWidget(fecha)
+        fechaHolder.addWidget(self.fechaDate)
+
+        #Importe
+        importeHolder = QHBoxLayout()
+        importe = QLabel("Importe: ")
+        self.importeText = QLineEdit()
+
+        importeHolder.addWidget(importe)
+        importeHolder.addWidget(self.importeText)
+
+        #Fila botones para saltar registros
+        botonesSkipHolder = QHBoxLayout()
+        self.botonPrimero = QPushButton("<<")
+        self.botonAnterior = QPushButton("<")
+        self.botonSiguente = QPushButton(">")
+        self.botonUltimo = QPushButton(">>")
+        
+        botonesSkipHolder.addWidget(self.botonPrimero)
+        botonesSkipHolder.addWidget(self.botonAnterior)
+        botonesSkipHolder.addWidget(self.botonSiguente)
+        botonesSkipHolder.addWidget(self.botonUltimo)
+
+        #Fila botones
         botonesHolder = QHBoxLayout()
-        btnCarreras = QPushButton("Carreras")
-        btnClubes = QPushButton("Clubes")
-        btnCorredores = QPushButton("Corredores")
-        btnInscripciones = QPushButton("Inscripciones")
+        self.btnAgregarRegistro = QPushButton("Agregar nuevo registro")
+        self.btnGuardar = QPushButton("Guardar")
+        
+        botonesHolder.addWidget(self.btnAgregarRegistro)
+        botonesHolder.addWidget(self.btnGuardar)
 
-        botonesHolder.addWidget(btnCarreras)
-        botonesHolder.addWidget(btnClubes)
-        botonesHolder.addWidget(btnCorredores)
-        botonesHolder.addWidget(btnInscripciones)
 
-        #Botón Salir
-        btnSalir = QPushButton("Salir")
-
+        globalHolder.addLayout(idHolder)
+        globalHolder.addLayout(carreraHolder) 
+        globalHolder.addLayout(distanciaHolder)
+        globalHolder.addLayout(fechaHolder)
+        globalHolder.addLayout(importeHolder)
+        globalHolder.addLayout(botonesSkipHolder)
         globalHolder.addLayout(botonesHolder)
-        globalHolder.addWidget(btnSalir)
+
         
         widget = QWidget()
         widget.setLayout(globalHolder)
