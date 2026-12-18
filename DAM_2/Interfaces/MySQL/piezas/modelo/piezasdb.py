@@ -28,3 +28,24 @@ def insertar_registros(nombre, precio, unidades, tipo):
     #Importante (Linea de comando que efectua los cambios en la BBDD)
     con.commit()
 
+def actualizar_registros(id, nombre, precio, unidades, tipo):
+    con = conectar()
+    cursor = con.cursor()
+    sql = "UPDATE piezas SET nombre = %s, precio = %s, unidades= %s, tipo = %s WHERE id = %s"
+    datos = (nombre,precio,unidades,tipo, id)
+    cursor.execute(sql, datos)
+    
+    #Importante (Linea de comando que efectua los cambios en la BBDD)
+    con.commit()
+
+def eliminar_registros(id):
+    con = conectar()
+    cursor = con.cursor()
+    sql = "DELETE FROM piezas WHERE id = %s"
+    datos = (id,)
+    cursor.execute(sql, datos)
+        
+    #Importante (Linea de comando que efectua los cambios en la BBDD)
+    con.commit()
+    
+

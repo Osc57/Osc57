@@ -57,14 +57,21 @@ class MainWindow(QMainWindow):
         botonesSkipHolder.addWidget(self.botonSiguente)
         botonesSkipHolder.addWidget(self.botonUltimo)
         
-        #Fila botones
-        botonesHolder = QHBoxLayout()
+        #Fila botones Agregacion
+        botonesAgregacionHolder = QHBoxLayout()
         self.btnAgregarRegistro = QPushButton("Agregar nuevo registro")
         self.btnGuardar = QPushButton("Guardar")
 
-        botonesHolder.addWidget(self.btnAgregarRegistro)
-        botonesHolder.addWidget(self.btnGuardar)
+        botonesAgregacionHolder.addWidget(self.btnAgregarRegistro)
+        botonesAgregacionHolder.addWidget(self.btnGuardar)
 
+        #Gotones Actializar/Eliminar
+        botonesUpgradeHolder = QHBoxLayout()
+        self.btnActualizar = QPushButton("Actualizar registro")
+        self.btnEliminar = QPushButton("Eliminar registro actual")
+
+        botonesUpgradeHolder.addWidget(self.btnActualizar)
+        botonesUpgradeHolder.addWidget(self.btnEliminar)
       
         # Añadir filas al layout principal
         globalHolder.addLayout(idHolder)
@@ -73,7 +80,8 @@ class MainWindow(QMainWindow):
         globalHolder.addLayout(unidadesHolder)
         globalHolder.addLayout(comboBoxHolder)
         globalHolder.addLayout(botonesSkipHolder)
-        globalHolder.addLayout(botonesHolder)
+        globalHolder.addLayout(botonesAgregacionHolder)
+        globalHolder.addLayout(botonesUpgradeHolder)
 
         widget = QWidget()
         widget.setLayout(globalHolder)

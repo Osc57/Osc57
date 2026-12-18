@@ -1,4 +1,6 @@
 from modelo.piezasdb import (
+    actualizar_registros,
+    eliminar_registros,
     obtener_piezas,
     obtener_tipos,
     insertar_registros
@@ -35,6 +37,10 @@ class Controller:
         ventana.btnAgregarRegistro.clicked.connect(self.borrar_registros)
 
         ventana.btnGuardar.clicked.connect(self.guardar_registros)
+
+        ventana.btnActualizar.clicked.connect(self.modificar_registros)
+
+        ventana.btnEliminar.clicked.connect(self.borrar_registro)
 
 
         self.cargar_combobox()
@@ -132,6 +138,51 @@ class Controller:
         self.cargar_datos_db()
 
         self.v.btnGuardar.setDisabled(True)
+
+    def modificar_registros(self):
+        id = self.v.idText.text()
+        nombre = self.v.nombreText.text()
+
+        if(self.v.precioText.hasAcceptableInput()):
+                    #Meter double en formato guiri
+                    precio_mysql = float(self.v.precioText.text().replace(".", "").replace(",", "."))
+        
+        else:
+            msg=QMessageBox()
+            msg.setWindowTitle("Aviso")
+            msg.setText("Número fuera de los limites")
+            msg.exec()
+        
+            return
+
+        if self.v.unidadesText.hasAcceptableInput():
+            unidades = int(self.v.unidadesText.text())
+        else:
+            msg=QMessageBox()
+            msg.setWindowTitle("Aviso")
+            msg.setText("Número fuera de los limites")
+            msg.exec()
+                
+            return
+        
+        tipo = (self.v.comboBox.currentIndex() + 1)
+
+        actualizar_registros(id,nombre,precio_mysql,unidades,tipo)
+
+        self.cargar_datos_db()
+        
+
+    def borrar_registro(self):
+        msg=QMessageBox()
+        msg.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        msg.setText("Esta seguro de que quiere eliminar este registro?")
+
+        if(msg.exec() == QMessageBox.StandardButton.Yes):
+            id = self.v.idText.text()
+            eliminar_registros(id)
+
+            self.cargar_datos_db()
+
 
     def mostrar_registros(self):
         self.v.idText.setText(str(self.resultado[self.indice][0]))
